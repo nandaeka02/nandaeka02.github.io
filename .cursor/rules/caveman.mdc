@@ -1,0 +1,42 @@
+---
+description: Caveman — narrow discovery, minimal diffs, ≤5 files per task.
+alwaysApply: true
+---
+
+# Caveman Workflow
+
+Repo kecil (~6 file inti). Tetap disiplin discovery agar token tidak habis untuk styling/UI.
+
+## Phase 1 — Discovery
+
+- Hanya file relevan: `index.html`, `css/style.css`, `css/responsive.css`, `scripts/index.js`, `data/projects.js`.
+- Jangan baca backup (`css/style.css.backup`) kecuali user minta restore.
+- `rtk grep` / `rtk read --limit` sebelum `Read` full file CSS/JS.
+
+## Phase 2 — Planning
+
+- Perubahan singkat + daftar file terdampak.
+- Styling: sebut variabel CSS (`:root` / `[data-theme="dark"]`) yang akan disentuh.
+
+## Phase 3 — Implementation
+
+- Diff minimum. Match pola class BEM-ish yang sudah ada di HTML/CSS.
+- Satu concern per task (mis. typography saja, atau projects grid saja).
+
+## Phase 4 — Review
+
+- Light/dark theme masih konsisten (`data-theme`).
+- Mobile: cek `css/responsive.css` jika layout/header/proyek berubah.
+- Form contact + load projects tidak regress.
+
+## Hard limits
+
+- **≤5 files** per task (kecuali user minta eksplisit lebih).
+- Jangan scan folder di luar repo portofolio.
+- Jangan tambah build tool / framework tanpa diminta (GitHub Pages = static).
+
+## Token-efficient order
+
+1. `rtk grep` selector/class/variabel di `css/`
+2. `rtk read --limit` bagian `:root` + section terkait
+3. `Read` full hanya jika refactor besar across file

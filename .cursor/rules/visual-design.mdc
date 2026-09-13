@@ -1,0 +1,55 @@
+---
+description: NESR visual system — distinctive portfolio UI, avoid generic AI aesthetics.
+globs: css/**/*,index.html,scripts/index.js
+alwaysApply: false
+---
+
+# Visual design (anti–AI slop)
+
+Portofolio **Nanda Eka Suci Ramadan (NESR)** — Front-End developer, Indonesia. UI harus terasa **designed**, bukan template gradient generik.
+
+## Direction (commit to one coherent voice)
+
+- **Tone:** refined editorial + utilitarian dev — confident, readable, sedikit karakter (bukan “startup purple”).
+- **Differentiator:** typography + spacing + satu accent kuat; hindari “hero + 3 card + purple CTA” tanpa identitas.
+
+## Single source of truth
+
+- Warna, radius, shadow, font: **`css/style.css` → `:root` dan `[data-theme="dark"]` only**.
+- Jangan scatter hex baru di selector random — tambah/ubah token CSS dulu.
+- Dark mode: uji kontras teks muted, border island navbar, kartu proyek.
+
+## Typography
+
+- **Jangan** default ke Inter, Roboto, Arial, atau pasangan generik “Inter + geometric sans” tanpa alasan.
+- **Do:** satu **display** (heading) + satu **body** — load via Google Fonts atau self-host; load hanya weight yang dipakai.
+- Scale: `--text-xs` … `--text-hero` atau clamp() konsisten; jangan 7 ukuran font ad hoc.
+
+## Color & surface
+
+- **Avoid:** indigo→purple→pink gradient sebagai *identitas utama* (cliché AI portfolio).
+- **Do:** dominan netral (warm atau cool) + **satu** accent (mis. teal terakota, amber ink, atau single-hue blue) + optional secondary untuk status saja.
+- Background: depth lembut (noise SVG, grid tipis, atau gradient mesh **subtle**) — bukan flat `#f7f7fb` + blob ungu saja.
+- Glass/island navbar: ok jika border + shadow selaras token, bukan copy-paste frosted default.
+
+## Layout & components
+
+- Pertahankan struktur section yang ada (hero, projects, tools, contact) — ubah **rhythm** (whitespace, asymmetry ringan) bukan rewrite HTML total tanpa diminta.
+- Projects grid: hover/focus jelas; gambar dengan ratio konsisten.
+- Buttons: satu primary style (`btn-hero`, `btn-submit`) derived dari `--accent`, bukan gradient baru per button.
+
+## Motion
+
+- `prefers-reduced-motion: reduce` → matikan atau pendekkan animasi hero/load.
+- Prefer CSS transitions; stagger reveal **satu** orchestration (hero), bukan micro-animation di setiap elemen.
+
+## Checklist sebelum selesai styling task
+
+- [ ] Tidak menambah font/display pair yang sudah overused tanpa justifikasi
+- [ ] Accent tidak “purple gradient default” kecuali user minta
+- [ ] Light + dark both readable (WCAG AA target untuk body text)
+- [ ] Perubahan visual mostly CSS; JS hanya jika behavior butuh
+
+## Reference in repo
+
+- Existing classes: `.navbar-island`, `.hero`, `.projects-grid`, `.tool-item`, `.contact-form` — extend, jangan parallel naming system.

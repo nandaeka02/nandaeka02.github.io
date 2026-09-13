@@ -1,0 +1,48 @@
+---
+description: RTK — token-cheap shell. Prefer rtk over raw commands for explore/git/static site.
+alwaysApply: true
+---
+
+# RTK (token-cheap shell)
+
+`rtk` terpasang global; hook Cursor: `~/.cursor/hooks.json` → `rtk hook cursor` (Shell).
+
+**Selalu prefer rtk** untuk explore dan git — output lebih ringkas ke context.
+
+## Explore & read
+
+```bash
+rtk ls
+rtk tree . --depth 2
+rtk find . -name "*.css"
+rtk grep "pattern" css/
+rtk read css/style.css --limit 80
+rtk read scripts/index.js --limit 80
+```
+
+## Git
+
+```bash
+rtk git status
+rtk git diff
+rtk git diff css/style.css
+rtk git log -10
+```
+
+## Static preview / checks (jika perlu)
+
+```bash
+rtk err python3 -m http.server 8080
+rtk json data/projects.js --keys-only
+rtk err npx --yes html-validate index.html
+```
+
+## Fallback
+
+Jika subcommand rtk tidak ada, jalankan raw command.
+
+## Anti-patterns (boros token)
+
+- `Read` / `cat` full `css/style.css` (~1000 baris) tanpa alasan — `rtk grep` atau `rtk read --limit` dulu
+- `git diff` tanpa path filter pada repo kecil pun
+- Duplikasi aturan styling di banyak file — edit `:root` di `css/style.css` dulu
