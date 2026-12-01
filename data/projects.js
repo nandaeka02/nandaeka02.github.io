@@ -8,27 +8,27 @@ window.PROJECTS_DATA = [
     "is_highlight": true
   },
   {
+    "title": "WMS General - Warehouse Aggregator",
+    "description": "WMS General is a Warehouse Aggregator project I initiated and built the frontend for from the ground up, covering the dashboard, inbound/outbound flows, inventory, and returns.",
+    "image": "img/wms-general.png",
+    "tech_stack": ["Nuxt JS", "Golang", "Microservices", "PostgreSQL"],
+    "link": "https://app.katutu.id",
+    "is_highlight": false
+  },
+  {
+    "title": "General Affair - Booking & Request Management",
+    "description": "General Affair is an internal service app for booking company vehicles, meeting rooms, and drones, borrowing office equipment, requesting office supplies (ATK), and handling general ticketing.",
+    "image": "img/general-affair.png",
+    "tech_stack": ["Nuxt JS", "NestJS", "PostgreSQL", "Docker"],
+    "link": "",
+    "is_highlight": false
+  },
+  {
     "title": "Berkah Makmur Sejahtera - WordPress Theme",
     "description": "Membantu rekan saya membangun tema website berbasis WordPress. Peran saya adalah mengubah desain menjadi file HTML yang responsive dan cross-browser compatible, dikerjakan sepenuhnya secara daring.",
     "image": "img/projek1.png",
     "tech_stack": ["WordPress", "HTML", "CSS", "JavaScript"],
     "link": "https://makmurberkahsejahtera.com/",
-    "is_highlight": false
-  },
-  {
-    "title": "Digitalent Fellowship - Group Project",
-    "description": "Proyek kolaboratif selama pelatihan Digitalent Fellowship: menerapkan dasar HTML, CSS, dan JavaScript untuk membangun website kelompok dengan fitur interaktif.",
-    "image": "img/projek2.png",
-    "tech_stack": ["HTML", "CSS", "JavaScript"],
-    "link": "https://nandaeka02.github.io/A05/",
-    "is_highlight": false
-  },
-  {
-    "title": "Digitalent Fellowship - Calculator App",
-    "description": "Aplikasi kalkulator interaktif hasil tugas individu pada pelatihan Digitalent Fellowship, melatih logika JavaScript dan manipulasi DOM.",
-    "image": "img/projek3.png",
-    "tech_stack": ["HTML", "CSS", "JavaScript"],
-    "link": "https://nandaeka02.github.io/kalkulator/",
     "is_highlight": false
   }
 ];

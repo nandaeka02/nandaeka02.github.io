@@ -121,25 +121,36 @@ document.addEventListener('DOMContentLoaded', () => {
         const grid = document.getElementById('projectsGrid');
         const projectsToShow = projects.slice(0, visibleProjects);
 
-        grid.innerHTML = projectsToShow.map((project, index) => `
-            <article class="project-card reveal" style="animation-delay: ${index * 0.1}s">
-                <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="project-thumb">
+        grid.innerHTML = projectsToShow.map((project, index) => {
+            const thumb = `
                     <img src="${project.image}" alt="${project.title}" loading="lazy">
-                    ${project.is_highlight ? '<span class="project-badge">Featured</span>' : ''}
-                </a>
+                    ${project.is_highlight ? '<span class="project-badge">Featured</span>' : ''}`;
+            const techStack = project.tech_stack && project.tech_stack.length
+                ? `<div class="project-tech">
+                        ${project.tech_stack.map(tech => `<span class="tech-pill">${tech}</span>`).join('')}
+                    </div>`
+                : '';
+            const projectLink = project.link
+                ? `<a href="${project.link}" target="_blank" rel="noopener noreferrer" class="project-link">
+                        Direct to Project
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    </a>`
+                : '';
+
+            return `
+            <article class="project-card reveal" style="animation-delay: ${index * 0.1}s">
+                ${project.link
+                    ? `<a href="${project.link}" target="_blank" rel="noopener noreferrer" class="project-thumb">${thumb}</a>`
+                    : `<div class="project-thumb">${thumb}</div>`}
                 <div class="project-body">
                     <h3>${project.title}</h3>
                     <p>${project.description}</p>
-                    <div class="project-tech">
-                        ${project.tech_stack.map(tech => `<span class="tech-pill">${tech}</span>`).join('')}
-                    </div>
-                    <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="project-link">
-                        Direct to Project
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                    </a>
+                    ${techStack}
+                    ${projectLink}
                 </div>
             </article>
-        `).join('');
+        `;
+        }).join('');
 
         document.querySelectorAll('.project-card').forEach(card => observer.observe(card));
 
